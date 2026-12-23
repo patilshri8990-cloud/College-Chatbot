@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Chatbot</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🎓 College Chatbot</h1>
+
+        <h3>Welcome to College Assistant!</h3>
+
+        <p>Ask me anything about your college.</p>
+
+        <!-- Chat History -->
+        <div class="chat-history">
+
+            {% for chat in history %}
+
+                <p>
+                    <strong>You:</strong>
+                    {{ chat.question }}
+                </p>
+
+                <p>
+                    <strong>Chatbot:</strong>
+                    {{ chat.answer }}
+                </p>
+
+                <hr>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- Question Form -->
+        <form method="POST">
+
+            <input
+                type="text"
+                name="question"
+                placeholder="Type your question here"
+                required
+            >
+
+            <button type="submit">Send</button>
+
+        </form>
+
+        <!-- Clear Chat Button -->
+        <a href="{{ url_for('clear_history') }}">
+            <button type="button">Clear Chat</button>
+        </a>
+
+    </div>
+
+</body>
+</html>
